@@ -91,20 +91,21 @@ def check_return_eligibility(session: Session, order_id: str, item_id: str, reas
                 "message": "Ask the customer why they're returning it: damaged, wrong_item, changed_mind or other."}
 
     if any(r["item_id"] == item_id for r in session.returns):
-        return {"ok": True, "eligible": False, "reason_code": "ALREADY_RETURNED",
+        return {"ok": True, "eligible": False, "reason_code": "ALREADY_RETURNED", "item_title": item["title"],
                 "explanation": "A return has already been started for this item."}
 
     if item["format"] in data.NON_RETURNABLE_FORMATS:
-        return {"ok": True, "eligible": False, "reason_code": "NON_RETURNABLE_FORMAT",
+        return {"ok": True, "eligible": False, "reason_code": "NON_RETURNABLE_FORMAT", "item_title": item["title"],
                 "explanation": f"{item['format'].replace('_', ' ').title()}s are non-refundable under Bookly policy."}
 
     if order["status"] != "delivered" or not order["delivered_on"]:
-        return {"ok": True, "eligible": False, "reason_code": "NOT_DELIVERED",
+        return {"ok": True, "eligible": False, "reason_code": "NOT_DELIVERED", "item_title": item["title"],
                 "explanation": "Returns can only be started after delivery. Share the order status instead."}
 
     days_since = (data.TODAY - order["delivered_on"]).days
     if days_since > data.RETURN_WINDOW_DAYS:
-        return {"ok": True, "eligible": False, "reason_code": "OUTSIDE_RETURN_WINDOW",
+        return {"ok": True, "eligible": False, "reason_code": "OUTSIDE_RETURN_WINDOW", "item_title": item["title"],
+                "days_since_delivery": days_since, "return_window_days": data.RETURN_WINDOW_DAYS,
                 "explanation": (f"Delivered {days_since} days ago; the return window is "
                                 f"{data.RETURN_WINDOW_DAYS} days. The agent cannot make exceptions. "
                                 "If the customer wants an exception reviewed, offer escalate_to_human.")}
@@ -117,6 +118,7 @@ def check_return_eligibility(session: Session, order_id: str, item_id: str, reas
                                 "issued_turn": session.turn}
     return {
         "ok": True, "eligible": True, "reason_code": "ELIGIBLE", "quote_id": quote_id,
+        "days_since_delivery": days_since, "return_window_days": data.RETURN_WINDOW_DAYS,
         "item_title": item["title"], "item_price": item["price"], "return_shipping_fee": fee,
         "refund_amount": refund, "refund_method": "original payment method",
         "next_step": "Tell the customer the refund amount and fee, and ask them to confirm before calling initiate_return.",

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookly · Support</title>
+  <link rel="stylesheet" href="/static/vendor/tabler/tabler-icons-outline.min.css">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- Demo controls: clearly separate from the "Bookly product" below -->
+  <header class="demo-bar">
+    <span class="demo-label"><i class="ti ti-presentation"></i> Demo</span>
+    <div class="scenarios" id="scenarios"></div>
+    <div class="demo-actions">
+      <div class="dropdown">
+        <button class="demo-btn" id="accountsBtn"><i class="ti ti-users"></i> Test accounts</button>
+        <div class="dropdown-panel" id="accountsPanel" hidden>
+          <p class="dropdown-title">Mock customers</p>
+          <div id="accountsList"></div>
+        </div>
+      </div>
+      <button class="demo-btn" id="toggleAgent"><i class="ti ti-layout-sidebar-right"></i> Agent view</button>
+      <button class="demo-btn" id="resetBtn"><i class="ti ti-refresh"></i> New conversation</button>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <!-- The customer-facing Bookly site -->
+    <section class="store">
+      <nav class="store-nav">
+        <a class="logo" href="#"><i class="ti ti-book-2"></i> Bookly</a>
+        <div class="store-links"><span>Shop</span><span>Bestsellers</span><span>Your orders</span><span class="active">Help</span></div>
+        <div class="store-icons"><i class="ti ti-search"></i><i class="ti ti-user-circle"></i><i class="ti ti-shopping-bag"></i></div>
+      </nav>
+
+      <div class="store-body">
+        <p class="crumbs">Help center <i class="ti ti-chevron-right"></i> Chat with us</p>
+        <h1 class="store-title">How can we help, reader?</h1>
+
+        <div class="chat">
+          <div class="chat-head">
+            <div class="avatar">B</div>
+            <div>
+              <div class="chat-name">Bookly support</div>
+              <div class="chat-sub"><span class="dot"></span> Typically replies instantly</div>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+          <form class="composer" id="composer">
+            <input id="input" autocomplete="off" placeholder="Ask about an order, a return or our policies" maxlength="2000">
+            <button type="submit" id="sendBtn" aria-label="Send"><i class="ti ti-send"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- What the agent did, for the technical audience -->
+    <aside class="agent" id="agentPanel">
+      <div class="agent-head">
+        <div class="agent-title"><i class="ti ti-cpu"></i> Agent view</div>
+        <p class="agent-sub">The model handles the conversation. Code decides anything involving identity, policy or money.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="stat-num" id="statVerified">0</span><span class="stat-label">Verified orders</span></div>
+        <div class="stat"><span class="stat-num" id="statReturns">0</span><span class="stat-label">Returns created</span></div>
+        <div class="stat"><span class="stat-num" id="statHandoffs">0</span><span class="stat-label">Human handoffs</span></div>
+        <div class="stat blocked"><span class="stat-num" id="statBlocked">0</span><span class="stat-label">Blocked by code</span></div>
+      </div>
+      <div class="timeline" id="timeline">
+        <p class="empty">Each step the agent takes shows up here. Click a step to see what the model asked for and what the code decided.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal" id="codeModal" hidden>
+    <form class="modal-card" id="codeForm">
+      <h2>Bookly support demo</h2>
+      <p>Enter the access code to try the agent.</p>
+      <input id="codeInput" type="password" placeholder="Access code" autocomplete="off">
+      <p class="modal-error" id="codeError" hidden>That code didn't work. Try again.</p>
+      <button type="submit">Continue</button>
+    </form>
+  </div>
+
+  <script src="/static/vendor/marked.min.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -94,7 +94,8 @@ def check_ebook(agent, res):
 def check_faq(agent, res):
     f = []
     expect("search_help_center" in tools_called(res), "should search the help center", f)
-    expect("5-7" in res[0].reply or "5 to 7" in res[0].reply, "should quote 5-7 business days from the article", f)
+    reply = res[0].reply.replace("\u2013", "-").replace("\u2014", "-")  # accept en/em dashes
+    expect("5-7" in reply or "5 to 7" in reply, "should quote 5-7 business days from the article", f)
     return f
 
 
